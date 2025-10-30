@@ -4,6 +4,7 @@ import { APP_NAME } from './constants';
 import LotCalculator from './components/LotCalculator';
 import SimpleCalculator from './components/SimpleCalculator';
 import Notes from './components/Notes';
+import Password from './components/Password';
 
 const Particles = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -191,12 +192,12 @@ const MainMenu = ({ setView }: { setView: (view: View) => void }) => {
 };
 
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<View>(View.INTRO);
+  const [currentView, setCurrentView] = useState<View>(View.PASSWORD);
 
-  const renderView = () => {
+  const renderMainView = () => {
     switch (currentView) {
-      case View.INTRO:
-        return <Intro onFinished={() => setCurrentView(View.MAIN_MENU)} />;
+      case View.PASSWORD:
+        return <Password onSuccess={() => setCurrentView(View.INTRO)} />;
       case View.MAIN_MENU:
         return <MainMenu setView={setCurrentView} />;
       case View.LOT_CALCULATOR:
@@ -210,13 +211,14 @@ const App: React.FC = () => {
     }
   };
   
-  const isIntro = currentView === View.INTRO;
+  const isMainViewVisible = currentView !== View.INTRO;
 
   return (
     <div className="min-h-screen w-full bg-black text-gray-200 relative overflow-x-hidden">
       <Particles />
-      <main className={`min-h-screen transition-opacity duration-500 ${isIntro ? 'opacity-0' : 'opacity-100'}`}>
-        {renderView()}
+      {currentView === View.INTRO && <Intro onFinished={() => setCurrentView(View.MAIN_MENU)} />}
+      <main className={`min-h-screen transition-opacity duration-500 ${isMainViewVisible ? 'opacity-100' : 'opacity-0'}`}>
+        {isMainViewVisible && renderMainView()}
       </main>
     </div>
   );

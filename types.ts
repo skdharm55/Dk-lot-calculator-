@@ -1,5 +1,6 @@
 
 export enum View {
+  PASSWORD,
   INTRO,
   MAIN_MENU,
   LOT_CALCULATOR,
